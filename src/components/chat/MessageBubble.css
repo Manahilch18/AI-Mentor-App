@@ -1,0 +1,59 @@
+.message-wrapper {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  max-width: 85%;
+}
+
+.message-wrapper.is-user {
+  flex-direction: row-reverse;
+  margin-left: auto;
+}
+
+.message-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.is-user .message-avatar {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.is-ai .message-avatar {
+  background: rgba(139, 92, 246, 0.15); /* Accent tint */
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
+}
+
+.ai-icon-inner {
+  color: var(--accent-color);
+}
+
+.message-bubble {
+  padding: 16px 20px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.6;
+  position: relative;
+}
+
+.is-user .message-bubble {
+  background: rgba(255, 255, 255, 0.05);
+  border-top-right-radius: 4px;
+}
+
+.is-ai .message-bubble {
+  background: var(--bg-glass);
+  border-top-left-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+
+.message-content {
+  color: var(--text-primary);
+}

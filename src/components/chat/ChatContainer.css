@@ -1,0 +1,164 @@
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+}
+
+.chat-container.overview-theme {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.09) 0%, transparent 48%),
+    radial-gradient(circle at right top, rgba(139, 92, 246, 0.06) 0%, transparent 38%);
+}
+
+.chat-container.deepdive-theme {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(76, 29, 149, 0.34) 0%, transparent 46%),
+    radial-gradient(circle at 85% 12%, rgba(91, 33, 182, 0.26) 0%, transparent 30%),
+    linear-gradient(180deg, rgba(18, 9, 30, 0.96), rgba(8, 7, 18, 1));
+}
+
+.chat-header {
+  padding: 20px 0;
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border-color);
+  border-left: none;
+  border-right: none;
+}
+
+.messages-area {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.messages-list {
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.industry-insights-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.industry-insights-section-header h2 {
+  font-size: 24px;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.industry-insights-section-header p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.empty-state {
+  margin: auto;
+  text-align: center;
+  max-width: 400px;
+  color: var(--text-secondary);
+}
+
+.empty-state-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 24px;
+  background: linear-gradient(135deg, var(--mode-overview), var(--mode-deepdive));
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+  opacity: 0.8;
+}
+
+.empty-state h2 {
+  color: var(--text-primary);
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.empty-state p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.deepdive-empty-state .empty-state-icon {
+  background: linear-gradient(135deg, #7c3aed, #4c1d95);
+  box-shadow: 0 18px 46px rgba(91, 33, 182, 0.42);
+}
+
+.deepdive-empty-state h2 {
+  color: #f5e9ff;
+}
+
+.deepdive-empty-state p {
+  color: rgba(230, 216, 255, 0.78);
+}
+
+.input-area {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(to top, var(--bg-primary) 80%, transparent);
+  padding-top: 40px;
+}
+
+/* Typing Indicator */
+.typing-avatar {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 12px 16px;
+  background: var(--bg-glass);
+  border-radius: 18px;
+  border-top-left-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+
+.typing-indicator span {
+  width: 6px;
+  height: 6px;
+  background-color: var(--text-secondary);
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+@media (max-width: 768px) {
+  .messages-area {
+    padding: 28px 14px;
+  }
+
+  .industry-insights-section-header h2 {
+    font-size: 21px;
+  }
+}
