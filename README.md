@@ -51,7 +51,7 @@
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-username/ai-mentor-app.git
+   git clone https://github.com/Manahilch18/ai-mentor-app.git
    cd ai-mentor-app
    ```
 
